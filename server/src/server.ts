@@ -1,0 +1,22 @@
+import 'dotenv/config'
+import express from 'express'
+import { Request, Response } from 'express'
+import { connectToDatabase } from './config/db.js'
+
+const app = express()
+const port = process.env.PORT || 5500
+
+
+// Home route
+app.get("/", (req: Request, res: Response) => {
+    return res.status(200).json({ message: "This is Personal Expense Tracker App" })
+})
+
+connectToDatabase()
+    .then(() => {
+        app.listen(port, () => console.log("Listening on port", port))
+    })
+    .catch(err => {
+        console.error(err.message)
+        process.exit(1)
+    })

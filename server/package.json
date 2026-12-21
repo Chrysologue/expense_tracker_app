@@ -1,0 +1,25 @@
+{
+  "name": "expense-tracker",
+  "version": "1.0.0",
+  "description": "Personal expense tracker application",
+  "license": "ISC",
+  "author": "Xyste Chrysologue",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "tsx ./src/server.ts",
+    "build": "tsc",
+    "start": "node ./dist/server.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/mongoose": "^5.11.96",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
