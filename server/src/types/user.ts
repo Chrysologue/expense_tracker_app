@@ -6,3 +6,8 @@ export interface IUser {
     role: UserRole;
     password: string;
 }
+
+export interface CustomJwtPayload {
+    id: string;
+    role: string;
+}

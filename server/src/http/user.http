@@ -1,0 +1,40 @@
+# REGISTER USER
+POST http://localhost:8800/api/users/register
+Content-Type: application/json
+
+{
+    "name": "Xyste Chrysologue",
+    "email": "xyste@expense.com",
+    "password": "testPassord"
+}
+
+### Login user
+POST http://localhost:8800/api/users/login
+Content-Type: application/json
+
+{
+    "email": "xyste@expense.com",
+    "password": "testPassord"
+}
+
+### Get all users
+GET http://localhost:8800/api/users
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMmE3YzVkMjE5ZGNlZTdkOTFiMmJjYiIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk3OTQ3MDc0LCJleHAiOjE3OTc5NTA2NzR9.uljOa-b5W492t4YS2shKbx8BvcxUfZHPwPchyQl4PNs
+
+### Get unique user
+GET http://localhost:8800/api/users/6b2a7c5d219dcee7d91b2bcb
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMmE3YzVkMjE5ZGNlZTdkOTFiMmJjYiIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk3OTQ3MDc0LCJleHAiOjE3OTc5NTA2NzR9.uljOa-b5W492t4YS2shKbx8BvcxUfZHPwPchyQl4PNs
+
+### Update user
+PUT  http://localhost:8800/api/users/6b2a7c5d219dcee7d91b2bcb
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMmE3YzVkMjE5ZGNlZTdkOTFiMmJjYiIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk3OTQ3MDc0LCJleHAiOjE3OTc5NTA2NzR9.uljOa-b5W492t4YS2shKbx8BvcxUfZHPwPchyQl4PNs
+Content-Type: application/json
+
+{
+    "name": "Best Boite",
+    "password": "testPassord123"
+}
+
+### Delete User
+DELETE   http://localhost:8800/api/users/6b2a7c5d219dcee7d91b2bcb
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMmE3YzVkMjE5ZGNlZTdkOTFiMmJjYiIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk3OTQ3MDc0LCJleHAiOjE3OTc5NTA2NzR9.uljOa-b5W492t4YS2shKbx8BvcxUfZHPwPchyQl4PNs

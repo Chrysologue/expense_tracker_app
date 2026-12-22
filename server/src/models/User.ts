@@ -5,7 +5,7 @@ const userSchema = new Schema<IUser>({
     name: { type: String, required: true, minlength: 5, maxlength: 50 },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     role: { type: String, enum: ['admin', 'user'], default: 'user' },
-    password: { type: String, required: true }
+    password: { type: String, required: true, select: false }
 }, {
     timestamps: true
 })
