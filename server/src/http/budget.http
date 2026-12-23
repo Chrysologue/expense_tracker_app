@@ -1,0 +1,4 @@
+### Get current budget
+GET http://localhost:8800/api/budgets/current-budget
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMmJlMjYyZmUyNTA4MDQ3ZDI4YTA3OSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk4MDM4MTI4LCJleHAiOjE3OTgwNDE3Mjh9.Xq2ZgSW07mN3DitreX7Jplk6i8k4Ux749AM7TQSa69I
+

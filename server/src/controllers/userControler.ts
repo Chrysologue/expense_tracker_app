@@ -23,7 +23,7 @@ export const createUser = async function (req: Request, res: Response) {
             email,
             password: hashedPassword
         })
-        const { password: _,role, ...createdUser } = user.toObject();
+        const { password: _, role, ...createdUser } = user.toObject();
 
         return res.status(201).json({ message: "User successfully created", user: createdUser })
 
@@ -47,6 +47,10 @@ export const deleteUser = async function (req: Request, res: Response) {
             Budget.deleteMany({ userId }),
             Expense.deleteMany({ userId }),
         ]);
+
+        if(!deletedUser){
+            return res.status(404).json({error: "User not found"})
+        }
         return res.status(200).json({ message: "User successfully deleted" })
     } catch (err) {
         return res.status(500).json({ error: "Internal server error" })
@@ -74,6 +78,10 @@ export const updateUser = async function (req: Request, res: Response) {
             return res.status(400).json({ error: "No valid fields provided for the update" })
         }
         const updatedUser = await User.findOneAndUpdate({ _id: userId }, { $set: updates }, { returnDocument: 'after', runValidators: true })
+
+        if (!updatedUser) {
+            return res.status(404).json({ error: "User not found" })
+        }
         return res.status(200).json({ message: "Profile updated successfully", user: updatedUser })
     } catch (err) {
         return res.status(500).json({ error: "Internal server error" })
@@ -116,24 +124,27 @@ export const loginUser = async function (req: Request, res: Response) {
 }
 
 //GET ALL USERS SET ADMIN LATER
-export const getAllUsers = async function(req: Request, res: Response){
-    try{
+export const getAllUsers = async function (req: Request, res: Response) {
+    try {
         const users = await User.find()
-        return res.status(200).json({message: "Users successfully retrieved", users})
-    }catch (err) {
+        return res.status(200).json({ message: "Users successfully retrieved", users })
+    } catch (err) {
         return res.status(500).json({ error: "Internal server error" })
     }
 }
 
 //GET USER BY ID
-export const getUserById = async function(req: Request, res: Response){
-    try{
+export const getUserById = async function (req: Request, res: Response) {
+    try {
         const id = req.params.id as string
-        if(!Types.ObjectId.isValid(id)){
-            return res.status(400).json({error: "Invalid user ID"})
+        if (!Types.ObjectId.isValid(id)) {
+            return res.status(400).json({ error: "Invalid user ID" })
         }
-        const user = await User.findOne({_id: id})
-         return res.status(200).json({message: "User successfully retrieved", user})
+        const user = await User.findOne({ _id: id })
+        if(!user){
+            return res.status(404).json({error: "User not found"})
+        }
+        return res.status(200).json({ message: "User successfully retrieved", user })
     }
     catch (err) {
         return res.status(500).json({ error: "Internal server error" })
