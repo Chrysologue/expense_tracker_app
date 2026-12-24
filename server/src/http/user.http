@@ -19,7 +19,7 @@ Content-Type: application/json
 
 ### Get all users
 GET http://localhost:8800/api/users
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMmJlMjYyZmUyNTA4MDQ3ZDI4YTA3OSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk4MDM4MTI4LCJleHAiOjE3OTgwNDE3Mjh9.Xq2ZgSW07mN3DitreX7Jplk6i8k4Ux749AM7TQSa69I
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMmJlMjYyZmUyNTA4MDQ3ZDI4YTA3OSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk4MTA1Mjg4LCJleHAiOjE3OTgxMDg4ODh9.w6WsoYQCymVgyowY6PfAF62i7oDEXvxHansIWSOEumE
 
 ### Get unique user
 GET http://localhost:8800/api/users/6b2a7c5d219dcee7d91b2bcb

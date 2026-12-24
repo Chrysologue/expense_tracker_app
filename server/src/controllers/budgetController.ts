@@ -32,6 +32,11 @@ export const createCurrentMonthBudget = async function (req: Request, res: Respo
             return res.status(400).json({ error: "Invalid Number" })
         }
 
+        const isBudgetExisting = await Budget.findOne({month, year, userId})
+        if(isBudgetExisting){
+            return res.status(409).json({error: "Budget already exists for this month and year"})
+        }
+
         const createdBudget = await Budget.create({ userId, month, year, amount })
         return res.status(201).json({ message: "Budget successfully created", Budget: createdBudget })
     }
@@ -69,7 +74,7 @@ export const updateCurrentMonthBudget = async function (req: Request, res: Respo
 export const deleteCurrentMonthBudget = async function (req: Request, res: Response) {
     try {
         const userId = req.user?.id as string
-        const budgetId = req.params.id as string
+        const budgetId = req.params.budgetId as string
 
         const deletedBudget = await Budget.findOneAndDelete({ userId, _id: budgetId })
         if (!deletedBudget) {
@@ -77,6 +82,21 @@ export const deleteCurrentMonthBudget = async function (req: Request, res: Respo
         }
         await Expense.deleteMany({ budgetId })
         return res.status(200).json({ message: "Budget deleted successfully" })
+    }
+    catch (err) {
+        return res.status(500).json({ error: "Internal server error" })
+    }
+}
+
+/**************************
+ * Get all user budgets
+ **************************/
+
+export const getAllUserBudgets = async function(req: Request, res: Response){
+    try{
+        const userId = req.user?.id as string
+        const allBudgets = await Budget.find({userId})
+        return res.status(200).json({message: "Budget successfully retrieved", budgets: allBudgets})
     }
     catch (err) {
         return res.status(500).json({ error: "Internal server error" })

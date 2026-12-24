@@ -1,4 +1,42 @@
 ### Get current budget
 GET http://localhost:8800/api/budgets/current-budget
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMmJlMjYyZmUyNTA4MDQ3ZDI4YTA3OSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk4MDM4MTI4LCJleHAiOjE3OTgwNDE3Mjh9.Xq2ZgSW07mN3DitreX7Jplk6i8k4Ux749AM7TQSa69I
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMmJlMjYyZmUyNTA4MDQ3ZDI4YTA3OSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk4MTA1Mjg4LCJleHAiOjE3OTgxMDg4ODh9.w6WsoYQCymVgyowY6PfAF62i7oDEXvxHansIWSOEumE
 
+### GET ALL USER BUDGETS
+GET http://localhost:8800/api/budgets
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMmJlMjYyZmUyNTA4MDQ3ZDI4YTA3OSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk4MTA1Mjg4LCJleHAiOjE3OTgxMDg4ODh9.w6WsoYQCymVgyowY6PfAF62i7oDEXvxHansIWSOEumE
+
+### CREATE BUDGET 1
+POST http://localhost:8800/api/budgets
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMmJlMjYyZmUyNTA4MDQ3ZDI4YTA3OSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk4MTA1Mjg4LCJleHAiOjE3OTgxMDg4ODh9.w6WsoYQCymVgyowY6PfAF62i7oDEXvxHansIWSOEumE
+Content-Type: application/json
+
+{
+  "month": 4,
+  "year": 2026,
+  "amount": 5500
+}
+
+### CREATE BUDGET 2
+POST http://localhost:8800/api/budgets
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMmJlMjYyZmUyNTA4MDQ3ZDI4YTA3OSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk4MTA1Mjg4LCJleHAiOjE3OTgxMDg4ODh9.w6WsoYQCymVgyowY6PfAF62i7oDEXvxHansIWSOEumE
+Content-Type: application/json
+
+{
+  "month": 12,
+  "year": 2026,
+  "amount": 8250.50
+}
+
+### UPDATE BUDGET
+PUT http://localhost:8800/api/budgets/6b2ce94533a98f2870437fc3
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMmJlMjYyZmUyNTA4MDQ3ZDI4YTA3OSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk4MTA1Mjg4LCJleHAiOjE3OTgxMDg4ODh9.w6WsoYQCymVgyowY6PfAF62i7oDEXvxHansIWSOEumE
+Content-Type: application/json
+
+{
+    "amount": 6600
+}
+
+### DELETE BUDGET
+DELETE http://localhost:8800/api/budgets/6b2ce95233a98f2870437fc4
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMmJlMjYyZmUyNTA4MDQ3ZDI4YTA3OSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk4MTA1Mjg4LCJleHAiOjE3OTgxMDg4ODh9.w6WsoYQCymVgyowY6PfAF62i7oDEXvxHansIWSOEumE
