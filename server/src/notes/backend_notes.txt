@@ -1,0 +1,27 @@
+What the HTTP Header Looks Like Over the Network
+GET /api/users/profile HTTP/1.1
+Host: https://example.com
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY1...
+Content-Type: application/json
+
+Header Name: Authorization (Express automatically lowercases incoming header keys to req.headers.authorization).
+
+Prefix (Bearer ): Standard scheme indicating the client is presenting a bearer token, followed by a single space.
+
+Token: The raw JWT string returned by your loginUser endpoint.
+*******************************************************************
+Record<K, V> is to define the shape of object where 
+the key (K) is defined data type and the value (V) are defined or undefined (any, unknown)
+data type
+*******************************************************************
+To restrict an HTML <input type="date"> so users can only select days within the current month:
+	set its min and max attributes dynamically using JavaScript to 
+the first and last days of the current month.
+
+How padStart(targetLength, padString) Works
+const mm = String(date.getMonth() + 1).padStart(2, '0');
+	String(...): Converts the number (like 9) into a string ("9"), because padStart only works on strings.
+	2 (Target Length): Tells JavaScript the final string must be at least 2 characters long.
+	'0' (Pad String): Specifies what character to add to the start (left side) of the string until it reaches that target length.
+Why It Is Needed
+	The HTML <input type="date"> strictly requires the min and max attributes to follow the YYYY-MM-DD format.

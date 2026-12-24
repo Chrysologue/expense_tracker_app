@@ -1,0 +1,53 @@
+4. What should you learn next?
+You've covered a good foundation. I recommend learning these next, in this order:
+
+Controlled components – Managing input values using useState instead of useRef.
+
+useEffect – Handling side effects, such as saving tasks to localStorage.
+
+React Router – Navigating between pages.
+
+Context API – Sharing state without passing props through multiple component levels.
+
+Custom Hooks – Extracting reusable React logic.
+
+I have learned following concept on React
+1-Component
+2-Conditional Rendering
+3-Rendering List
+4-Event Listener
+5-Props
+6-useState
+7-useRef
+8-useEffect
+9-routes
+10- Context API
+11- Custom hook
+12-useReducer To manage complex state, or multiple states update
+that depends on each other
+const [state, dispatch] = useReducer(reduces, initialState)
+state: current state value
+dispatch: Function that triggers action
+reducer: Function that decides how state changes
+initialState: The starting state
+
+Dispatch send an action to reducer
+action is the information sent by dispatch
+reducer receives that action and decides what to do.
+
+I want a project that will simply include the topic that i have learned.
+What do you suggest, give overview of the project so that i can fully develop it
+
+
+To make text hidden by dot
+width: 250px /* Or max-width: 100%; */
+white-space: nowrap  /* Prevents text from wrapping to a new line */
+whitespace-normal whitespace-nowrap whitespace-break-spaces
+overflow hidden /* Hides the text that goes past the width */
+text-overflow: ellipsis;/* Adds the "..." at the end */
+truncate text-ellipsis text-clip
+
+  isAuthenticated: !!user = Boolean(user)
+
+
+

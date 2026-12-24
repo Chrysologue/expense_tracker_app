@@ -1,0 +1,182 @@
+My project is expenses Manager. This app will help user to manage his expenses. the functionalities are:
+User enter his expenses limit of the month. To enter expense limit, the user choose month. only current and future month are allowed to be selected, then enter amount. the amount is adjustable.
+the in the expense page the expense limit is shown, the current total of expense, and the remaining with progress bar.
+The expense are adjustable.
+In the dashboard, we can se the 3 last month expense, the chart of current expense.
+we have also create expense page, and in expense list page we have form to create expense, with title, description, amount, categories like (rent, utilities, groceries...) and created date but also updated date.
+and all current month expenses are shown in this listing page. we have also page to hold past expenses, like only 3 previous month because all previous expenses got delete from database.
+we have also expense page where we can edit single expense.
+and we have public Home page where user can register and login.
+we have also admin dashboard, where admin can see all users, but cannot see expenses. admin cannot delete user expenses. but can delete user account.
+
+1. Dashboard:
+Dashboard behavior
+When the user hasn't created a budget for the current month, don't show misleading financial statistics.
+Once the budget is created, the dashboard becomes active and displays
+Monthly limit.
+Total expenses.
+Remaining balance.
+Progress bar.
+Expense breakdown chart.
+Recent expenses.
+Previous three months' spending history, where available.
+
+	
+	Dashboard
+	Monthly Expenses
+	Expense List
+	Create Expense
+	Past Expenses
+Settings
+Logout
+2. Monthly expenses page
+	This page should focus on one selected month.
+It should contain:
+	Month selector (current and future months only).
+	Monthly expense limit with an edit option.
+	Total expenses
+	Remaining balance.
+	Budget progress bar.
+	Spending breakdown by category.
+
+3- Create expense page:
+Your Create Expense page should check whether a monthly budget exists for the current month.
+There are two possible states:
+State A: No budget exists
+**************************
+Create Expense
+No budget found for January
+Create a monthly budget before recording your first expense.
++ Create January Budget
+
+State B: Budget already exists
+***************************
+The budget creation option should no longer appear once 
+the current month's budget exists.
+4- Expense list page
+Think of this page as the user's expense register.
+Expense List page displays only the current month's expenses, not all expenses stored in the database
+This page is about managing individual expenses.
+It should display:
+	All expenses for the current month.
+	Add expense button.
+It answers questions such as:
+	What expenses did I create?
+	How much did I spend on groceries?
+	When did I pay rent?
+	Which expenses can I edit or delete?
+Recommended columns:
+
+Column			Information
+Title			Expense name
+Category		Expense category
+Amount			Expense amount
+Expense date		Date expense occurred
+Updated			Last modification
+Actions			View / Edit / Delete
+Add search, category filters, and sorting.
+D. Past expenses page
+This page should display historical records grouped by month.
+For example:
+	November 2026
+	October 2026
+	September 2026
+
+Admin dashboard
+The admin dashboard should have:
+	Total registered users.
+	Active users.
+	Registration statistics.
+	Users table.
+	Search users.
+
+ Important database relationship
+*********************************
+Users
+******
+id (PK)
+name
+email
+role user| admin
+password
+created_at
+updated_at
+
+Budgets
+*******
+id (PK)
+user_id (FK)
+month
+year
+amount
+created_at
+updated_at
+
+Expenses
+*********
+id (PK)
+user_id (FK)
+budget_id (FK)
+title
+amount
+category
+expense_date
+updated_at
+
+COLOR_PALATE
+#F7F6F2 Main background
+#FFFFFF Cards and panels
+#243D32 Primary color
+#A8B5A0 Secondary accent
+#292D29 Headings and text
+#E9E5DC Borders and surfaces
+Font Inter or Plus Jakarta Sans
+Functional colors
+
+Purpose				Color			Hex
+
+Success / under budget		Muted green		#64856C
+
+Warning / approaching limit	Warm amber		#D5A04B
+
+Overspending			Muted terracotta	#C87565
+
+Information			Dusty blue		#7895A5
+
+Disabled			Soft grey		#B8BBB5
+
+Dashboard
+*********
+Background: #F7F6F2
+Sidebar: #243D32
+Cards: #FFFFFF
+Main headings: #292D29
+Progress bar: #64856C
+Chart: sage, forest green, beige, dusty blue, terracotta.
+
+Monthly Expenses
+****************
+Monthly limit: Charcoal.
+
+Total expenses: Forest green.
+
+Remaining balance: Muted sage.
+
+Progress track: #E9E5DC.
+
+Progress fill: #64856C
+
+Expense List
+************
+White table background.
+
+Subtle beige borders.
+
+Charcoal text.
+
+Green category badges.
+
+Minimal action icons.
+
+Green primary Add Expense button.
+
